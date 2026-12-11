@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رحلة الطاقة وتغيرات الحالة الفيزيائية</title>
+<meta name="claude:search" content="محاكاة علمية تفاعلية بالعربية لطالبات المرحلة الثانوية عن تغيرات الحالة الفيزيائية للماء. تعرض نافذتين متزامنتين: المستوى المرئي (وعاء زجاجي مع الثلج والماء وبخار الماء) والمستوى الجزيئي المكبّر. تتحكم الطالبة بإضافة الطاقة أو إزالتها لترى الانصهار والتبخر والتسامي والتجمد والتكاثف والترسب، مع لوحة ملاحظات وأسئلة تقويم. تشبه مختبرًا افتراضيًا.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+:root{--v:#6d28d9;--v2:#ede9fe;--b:#2563eb;--r:#dc2626;--ink:#1e1b4b;--mut:#5b5a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{text-align:center;padding:14px 8px 4px}
+h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:800;background:linear-gradient(90deg,#2563eb,#6d28d9,#a21caf);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:4px 0 0;color:var(--mut)}
+.modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.modes button{font:600 1rem Cairo,sans-serif;padding:10px 18px;border-radius:999px;border:2px solid #c4b5fd;background:#fff;color:var(--v);cursor:pointer}
+.modes button.on{background:var(--v);color:#fff;border-color:var(--v)}
+#note{text-align:center;font-size:.9rem;color:var(--mut);min-height:1.6em;margin-bottom:8px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;perspective:1500px}
+.win{background:linear-gradient(180deg,#faf8ff,#eef2ff);border:2px solid #c7d2fe;border-radius:18px;padding:10px;box-shadow:0 18px 30px -14px rgba(76,29,149,.35)}
+.w1{transform:rotateY(-2.5deg)}.w2{transform:rotateY(2.5deg)}
+.win h2{margin:2px 0 6px;font-size:1.1rem;text-align:center;color:var(--v)}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#0b0a1a}
+.tag{text-align:center;font-weight:600;margin-top:6px;min-height:3em;font-size:.95rem}
+.lg{display:flex;justify-content:center;gap:16px;font-size:.85rem;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:4px}
+.ctrl{margin-top:18px;border-radius:18px;padding:16px;background:linear-gradient(180deg,#ede9fe,#dbeafe);border:2px solid #c7d2fe;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns button{font:800 1.15rem Cairo,sans-serif;border:0;border-radius:16px;padding:16px 22px;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 6px 0 rgba(0,0,0,.22);min-height:62px}
+.btns button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+#up{background:linear-gradient(#ef4444,#b91c1c);flex:1 1 140px}
+#dn{background:linear-gradient(#3b82f6,#1d4ed8);flex:1 1 140px}
+.btns .sm{background:linear-gradient(#8b5cf6,#5b21b6);font-size:1rem;padding:12px 18px;min-height:50px;flex:1 1 130px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.gauges{grid-column:1/-1;display:grid;grid-template-columns:1fr 130px;gap:18px;align-items:center}
+.lab{font-weight:600;font-size:.95rem;margin-bottom:6px}
+.ebar{position:relative;height:22px;border-radius:12px;background:linear-gradient(to left,#3b82f6,#8b5cf6,#ef4444);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+#mk{position:absolute;top:-6px;width:8px;height:34px;border-radius:4px;background:#1e1b4b;border:2px solid #fff;transform:translateX(50%)}
+.el{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-top:4px}
+.th{display:flex;align-items:flex-end;gap:10px;justify-content:center}
+.tube{position:relative;width:20px;height:110px;border-radius:10px 10px 0 0;background:#fff;border:2px solid #6d28d9;border-bottom:0;overflow:hidden}
+.tube b{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#ef4444,#f97316);height:50%}
+.bulb{width:34px;height:34px;border-radius:50%;background:#ef4444;border:2px solid #6d28d9;margin-inline-start:-32px;margin-bottom:-6px;position:relative;z-index:1}
+#tt{font-weight:800;font-size:1.3rem;color:var(--v);direction:ltr;display:block;text-align:center}
+#st{grid-column:1/-1;text-align:center;font-weight:600;color:var(--v);min-height:1.7em}
+section.card{margin-top:18px;border:2px solid #c7d2fe;border-radius:18px;padding:16px;background:#fff}
+section.card h2{margin:0 0 10px;color:var(--v);font-size:1.25rem}
+.obs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.obs div{background:#f5f3ff;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.obs b{color:var(--v);display:block;font-size:.85rem}
+.obs .full{grid-column:1/-1}
+.ab{color:var(--r);font-weight:800}.re{color:var(--b);font-weight:800}.hid{color:#9ca3af}
+#disc{margin-top:12px;font:800 1.05rem Cairo,sans-serif;padding:12px 22px;border-radius:14px;border:0;background:linear-gradient(#f59e0b,#d97706);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.q{margin-bottom:14px}.q p{margin:0 0 6px;font-weight:600}
+.q textarea{width:100%;min-height:60px;border:2px solid #ddd6fe;border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.q button{margin-top:6px;font:600 .9rem Cairo,sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--v);background:#fff;color:var(--v);cursor:pointer}
+.q .ans{display:none;margin-top:6px;background:#ecfdf5;border-radius:10px;padding:8px 12px;color:#065f46}
+.chg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chg h3{margin:0 0 6px;font-size:1rem;text-align:center}
+.chg .a h3{color:var(--v)}.chg .e h3{color:var(--b)}
+.chg .row{display:flex;gap:6px;flex-wrap:wrap}
+.chg button{flex:1 1 90px;font:800 1rem Cairo,sans-serif;border-radius:12px;padding:10px 4px;cursor:pointer;background:#fff;min-height:50px}
+.chg .a button{border:2px solid var(--v);color:var(--v)}.chg .a button.on{background:var(--v);color:#fff}
+.chg .e button{border:2px solid var(--b);color:var(--b)}.chg .e button.on{background:var(--b);color:#fff}
+@media(max-width:560px){.chg{grid-template-columns:1fr}}
+footer{text-align:center;margin:26px 0 10px;font:700 1.7rem "Aref Ruqaa","Amiri",serif;background:linear-gradient(90deg,#2563eb,#a21caf);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){.wrap{padding:8px}.stage{gap:6px}.win{padding:5px;border-radius:12px}.win h2{font-size:.8rem;margin:0 0 4px}.tag{font-size:.7rem;line-height:1.4}.lg{font-size:.62rem;gap:6px}.w1,.w2{transform:none}.ctrl{grid-template-columns:1fr;padding:10px}.btns{gap:8px}.btns button{font-size:.95rem;padding:10px;min-height:52px}.gauges{grid-template-columns:1fr 100px;gap:10px}.obs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.w1,.w2{transform:none}}
+:root{--mut:#b4b0d6;color-scheme:dark}
+body{background:#000;color:#f3f0ff}
+h1,footer{background:linear-gradient(90deg,#60a5fa,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.win{background:linear-gradient(180deg,#14102b,#0b1026);border-color:#4338ca;box-shadow:0 18px 30px -14px rgba(139,92,246,.35)}
+.win h2,section.card h2,#st,#tt,.chg .a h3,.obs b{color:#c4b5fd}
+.tag,.lab{color:#f3f0ff}
+.modes button{background:#0b0b14;color:#c4b5fd;border-color:#6d28d9}.modes button.on{background:#6d28d9;color:#fff}
+.ctrl{background:linear-gradient(180deg,#1a1233,#0c1a3a);border-color:#4338ca}
+.tube{background:#0b0b14;border-color:#a78bfa}.bulb{border-color:#a78bfa}
+#mk{background:#fff;border-color:#000}
+section.card{background:#0b0b14;border-color:#4338ca}
+.obs div{background:#1a1433;color:#f3f0ff}
+.chg button{background:#0b0b14}.chg .a button{border-color:#a78bfa;color:#c4b5fd}
+.q textarea{background:#0b0b14;color:#f3f0ff;border-color:#4338ca}
+.q button{background:#0b0b14;color:#c4b5fd;border-color:#a78bfa}
+.q .ans{background:#052e24;color:#86efac}
+.ab{color:#f87171}.re{color:#60a5fa}.hid{color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>رحلة الطاقة وتغيرات الحالة الفيزيائية</h1><p>مختبر افتراضي: أضيفي الطاقة أو أزيليها بنفسك، ولاحظي ما يحدث لجزيئات الماء.</p></header>
+
+<div id="note"></div>
+<main class="stage">
+<section class="win w1"><h2>المستوى المرئي</h2><canvas id="cv"></canvas><div class="tag" id="tv"></div></section>
+<section class="win w2"><h2>المستوى الجزيئي (مكبّر)</h2><canvas id="cm"></canvas><div class="lg"><span><i style="background:#ef4444"></i>ذرة الأكسجين</span><span><i style="background:#fff;border:2px solid #6d28d9"></i>ذرة الهيدروجين</span></div><div class="tag" id="tm"></div></section>
+</main>
+<section class="ctrl" aria-label="أدوات التحكم">
+<div class="btns" style="grid-column:1/-1">
+<button id="up">🔥 زيادة الطاقة +</button>
+<button id="dn">❄️ نقصان الطاقة −</button>
+<button id="pz" class="sm">⏸ إيقاف مؤقت</button>
+<button id="rs" class="sm">↺ إعادة المحاكاة</button>
+</div>
+<div class="gauges">
+<div><div class="lab">مقدار الطاقة</div><div class="ebar"><i id="mk"></i></div><div class="el"><span>طاقة قليلة</span><span>طاقة كبيرة</span></div></div>
+<div><div class="lab" style="text-align:center">درجة الحرارة</div><div class="th"><div class="tube"><b id="tf"></b></div><div class="bulb"></div></div><span id="tt"></span></div>
+</div>
+<div class="chg">
+<div class="a" style="grid-column:1/-1"><h3>🔎 اكتشاف: ما اسم تغير الحالة الذي حدث؟</h3><div class="row"><button data-p="vap">التبخر</button><button data-p="freeze">التجمد</button><button data-p="sub">التسامي</button><button data-p="cond">التكاثف</button><button data-p="melt">الانصهار</button><button data-p="dep">الترسب</button></div><div id="fb" style="text-align:center;font-weight:600;margin-top:8px;min-height:1.7em"></div></div>
+</div>
+<div id="st"></div>
+</section>
+<section class="card"><h2>لوحة الملاحظات العلمية</h2>
+<div class="obs">
+<div><b>الحالة قبل التحول</b><span id="pb">—</span></div>
+<div><b>الحالة بعد التحول</b><span id="pa">—</span></div>
+<div><b>اسم تغير الحالة</b><span id="pn" class="hid">؟</span></div>
+<div><b>نوع التغير</b><span id="pt" class="hid">؟</span></div>
+<div class="full"><b>اتجاه انتقال الطاقة</b><span id="pe">—</span></div>
+<div class="full"><b>حركة الجزيئات</b><span id="pm">—</span></div>
+<div class="full"><b>المسافات بين الجزيئات</b><span id="pd">—</span></div>
+</div>
+<button id="disc">🔎 اكتشفي النتيجة</button>
+<p style="color:var(--mut);font-size:.9rem;margin:8px 0 0">بعد كل تحول كامل تتحدث اللوحة. توقّعي اسم العملية ونوعها أولًا، ثم اضغطي «اكتشفي النتيجة».</p>
+</section>
+<section class="card"><h2>التقويم التفاعلي</h2><div id="qs"></div></section>
+<footer>تنفيذ المعلمة / منال باحريش</footer>
+</div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),R=Math.random;
+const SN={s:'صلبة',l:'سائلة',g:'غازية'};
+const MODES={
+n:{e0:100,Tr:[-30,140],note:'ضغط جوي عادي: ينصهر الجليد عند 0 °م ويغلي الماء عند 100 °م.',segs:[
+{e1:200,k:'h',s:'s',T0:-20,T1:0},
+{e1:400,k:'p',a:'s',b:'l',T0:0,T1:0,up:'الانصهار',dn:'التجمد'},
+{e1:700,k:'h',s:'l',T0:0,T1:100},
+{e1:900,k:'p',a:'l',b:'g',T0:100,T1:100,up:'التبخر',dn:'التكاثف'},
+{e1:1000,k:'h',s:'g',T0:100,T1:130}]},
+s:{e0:120,Tr:[-60,40],note:'ضغط منخفض جدًا (دون النقطة الثلاثية للماء): ينتقل الماء بين الصلب والغاز مباشرة عند نحو −25 °م في هذا النموذج.',segs:[
+{e1:250,k:'h',s:'s',T0:-50,T1:-25},
+{e1:650,k:'p',a:'s',b:'g',T0:-25,T1:-25,up:'التسامي',dn:'الترسب'},
+{e1:1000,k:'h',s:'g',T0:-25,T1:30}]}};
+const D={sl:['تتحرر الجزيئات من مواضعها الثابتة وتنزلق بجوار بعضها، وتزداد حركتها','تبقى متقاربة ويصبح ترتيبها غير منتظم'],
+lg:['تتحرك الجزيئات بحرية وبسرعة كبيرة في اتجاهات مختلفة','تتباعد المسافات بينها كثيرًا'],
+sg:['تتحرر الجزيئات من مواضعها الثابتة مباشرة وتنطلق بحرية وبسرعة كبيرة','تتباعد المسافات بينها كثيرًا'],
+ls:['تقل حركة الجزيئات وتستقر في مواضع ثابتة تهتز حولها','تبقى متقاربة ويصبح ترتيبها منتظمًا'],
+gl:['تقل سرعة الجزيئات وتنزلق بجوار بعضها','تقترب الجزيئات من بعضها كثيرًا'],
+gs:['تقل حركتها كثيرًا وتستقر في مواضع ثابتة تهتز فقط','تقترب وتترتب في نمط منتظم']};
+let M=MODES.n,E=M.e0,paused=false,hold=0,t=0,act=0,prevI=0,rec=null,shown=false,DT=0,goal=null,lastDir=1;
+const cv=$('cv'),cm=$('cm'),gv=cv.getContext('2d'),gm=cm.getContext('2d');
+function fit(){[cv,cm].forEach(c=>{const d=Math.min(devicePixelRatio||1,2);c.width=c.height=Math.round(c.clientWidth*d)})}
+function ev(e){let s0=0;const S=M.segs;for(let i=0;i<S.length;i++){const g=S[i];if(e<=g.e1||i==S.length-1){const f=cl((e-s0)/(g.e1-s0),0,1);
+if(g.k=='h')return{i,g,T:g.T0+(g.T1-g.T0)*f,p:0,fr:{[g.s]:1}};
+return{i,g,T:g.T0,p:f,fr:{[g.a]:1-f,[g.b]:f}}}s0=g.e1}}
+/* molecules */
+const N=24,mols=[];
+for(let i=0;i<N;i++){const row=i/6|0,col=i%6;mols.push({hx:90+col*40+(row%2)*20,hy:256+row*34,rt:(row+R()*.9)/4,rr:R(),ph1:R()*6.28,ph2:R()*6.28,t0:R()*6.28,w:(R()<.5?-1:1)*(.6+R()),x:0,y:0,sp:0,ang:R()*6.28,th:R()*6.28,md:'s'})}
+const pick=(m,st)=>st.g.k=='h'?st.g.s:((st.g.a=='s'&&st.g.b=='l'?m.rt:m.rr)<st.p?st.g.b:st.g.a);
+const LB={x0:56,x1:344,y0:226,y1:360},GB={x0:40,x1:360,y0:58,y1:360};
+function place(){const st=ev(E);for(const m of mols){m.md=pick(m,st);const B=m.md=='l'?LB:GB;
+if(m.md=='s'){m.x=m.hx;m.y=m.hy}else{m.x=B.x0+R()*(B.x1-B.x0);m.y=B.y0+R()*(B.y1-B.y0)}m.sp=m.md=='l'?30:m.md=='g'?95:0}}
+function phys(dt){const st=ev(E),kk=Math.pow((st.T+273.15)/273.15,3);
+for(const m of mols){const md=pick(m,st);
+if(md!=='s'&&m.md=='s'){m.ang=R()*6.28;m.sp=10}
+m.md=md;
+if(md=='s'){const a=1.2+2.2*kk,k=Math.min(1,dt*7);
+m.x+=(m.hx+a*Math.sin(t*9+m.ph1)-m.x)*k;m.y+=(m.hy+a*Math.cos(t*8+m.ph2)-m.y)*k;
+const tg=m.t0*0+.3*Math.sin(t*6+m.ph1)*Math.min(kk,2),d=tg-m.th;m.th+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*5)}
+else{const ts=md=='l'?30*kk:95*kk;m.sp+=(ts-m.sp)*Math.min(1,dt*3);
+m.ang+=(R()-.5)*dt*(md=='l'?14:2);
+m.x+=Math.cos(m.ang)*m.sp*dt;m.y+=Math.sin(m.ang)*m.sp*dt;
+m.th+=m.w*dt*(md=='l'?.8:2.5)*Math.sqrt(kk);
+const B=md=='l'?LB:GB;
+if(m.x<B.x0){m.x=B.x0;m.ang=Math.PI-m.ang}if(m.x>B.x1){m.x=B.x1;m.ang=Math.PI-m.ang}
+if(m.y>B.y1){m.y=B.y1;m.ang=-m.ang}
+if(m.y<B.y0){if(md=='l')m.y+=90*dt;else{m.y=B.y0;m.ang=-m.ang}}}}
+for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){const p=mols[a],q=mols[b];if(p.md=='s'&&q.md=='s')continue;
+let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.01;if(d<30){const f=(30-d)/d;dx*=f;dy*=f;
+if(p.md=='s'){q.x+=dx;q.y+=dy}else if(q.md=='s'){p.x-=dx;p.y-=dy}else{p.x-=dx/2;p.y-=dy/2;q.x+=dx/2;q.y+=dy/2}}}}
+function mol(c,x,y,th){const h=(a)=>{c.beginPath();c.arc(x+Math.cos(th+a)*16,y+Math.sin(th+a)*16,6.5,0,6.283);c.fillStyle='#fff';c.fill();c.lineWidth=1.6;c.strokeStyle='#6d28d9';c.stroke()};
+const a=.9117;h(-a);h(a);c.beginPath();c.arc(x,y,11,0,6.283);const g=c.createRadialGradient(x-3,y-3,2,x,y,11);g.addColorStop(0,'#fca5a5');g.addColorStop(1,'#dc2626');c.fillStyle=g;c.fill();c.lineWidth=1.2;c.strokeStyle='#991b1b';c.stroke()}
+function drawM(){const s=cm.width/400;gm.setTransform(s,0,0,s,0,0);gm.clearRect(0,0,400,400);
+const g=gm.createLinearGradient(0,0,0,400);g.addColorStop(0,'#14102b');g.addColorStop(1,'#0b1a3a');gm.fillStyle=g;gm.fillRect(0,0,400,400);
+gm.beginPath();gm.roundRect(22,42,356,342,16);gm.fillStyle='rgba(20,16,43,.85)';gm.fill();gm.lineWidth=3;gm.strokeStyle='#8b5cf6';gm.stroke();
+gm.fillStyle='#c4b5fd';gm.font='700 15px Cairo,sans-serif';gm.textAlign='center';gm.direction='rtl';gm.fillText('تكبير جزيئات الماء (H₂O)',200,28);
+for(const m of mols)mol(gm,m.x,m.y,m.th)}
+/* visual */
+const dots=[];for(let i=0;i<70;i++)dots.push({x:130+R()*140,y:110+R()*200,a:R()*6.28});
+function arrow(c,x1,x2,y,col){c.strokeStyle=col;c.fillStyle=col;c.lineWidth=9;c.lineCap='round';const d=Math.sign(x2-x1);c.beginPath();c.moveTo(x1,y);c.lineTo(x2-d*14,y);c.stroke();c.beginPath();c.moveTo(x2,y);c.lineTo(x2-d*24,y-16);c.lineTo(x2-d*24,y+16);c.fill()}
+function cube(c,x,b,s){if(s<3)return;const d=s*.28,l=x-s/2,r=x+s/2,tp=b-s;
+c.lineWidth=1.3;c.strokeStyle='rgba(60,120,200,.85)';
+c.fillStyle='rgba(235,248,255,.92)';c.beginPath();c.moveTo(l,tp);c.lineTo(r,tp);c.lineTo(r+d,tp-d*.6);c.lineTo(l+d,tp-d*.6);c.closePath();c.fill();c.stroke();
+c.fillStyle='rgba(140,195,235,.85)';c.beginPath();c.moveTo(r,tp);c.lineTo(r+d,tp-d*.6);c.lineTo(r+d,b-d*.6);c.lineTo(r,b);c.closePath();c.fill();c.stroke();
+const g=c.createLinearGradient(l,tp,r,b);g.addColorStop(0,'rgba(220,242,255,.9)');g.addColorStop(1,'rgba(160,210,245,.85)');c.fillStyle=g;c.fillRect(l,tp,s,s);c.strokeRect(l,tp,s,s);
+c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.beginPath();c.moveTo(l+s*.15,tp+s*.2);c.lineTo(l+s*.15,tp+s*.5);c.stroke()}
+function body(c){c.beginPath();c.moveTo(120,100);c.lineTo(120,320);c.ellipse(200,320,80,14,0,Math.PI,0,true);c.lineTo(280,100);c.ellipse(200,100,80,14,0,0,Math.PI,false);c.closePath()}
+function drawV(st){const c=gv,s=cv.width/400;c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,400,400);c.direction='rtl';c.textAlign='center';
+let g=c.createLinearGradient(0,0,0,300);g.addColorStop(0,'#0b0a1a');g.addColorStop(1,'#1c1440');c.fillStyle=g;c.fillRect(0,0,400,300);
+g=c.createLinearGradient(0,300,0,400);g.addColorStop(0,'#2a2160');g.addColorStop(1,'#171340');c.fillStyle=g;c.beginPath();c.moveTo(0,300);c.lineTo(400,300);c.lineTo(400,400);c.lineTo(0,400);c.fill();
+c.strokeStyle='rgba(99,102,241,.25)';c.lineWidth=1;for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(200+i*30,300);c.lineTo(200+i*90,400);c.stroke()}
+c.beginPath();c.moveTo(0,330);c.lineTo(400,330);c.moveTo(0,360);c.lineTo(400,360);c.stroke();
+c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.ellipse(200,326,100,15,0,0,6.283);c.fill();
+const aa=Math.abs(act);
+if(aa>.02){c.save();c.translate(200,330);c.scale(1,.28);const rg=c.createRadialGradient(0,0,10,0,0,150);const col=act>0?'239,68,68':'59,130,246';rg.addColorStop(0,`rgba(${col},${.7*aa})`);rg.addColorStop(1,`rgba(${col},0)`);c.fillStyle=rg;c.beginPath();c.arc(0,0,150,0,6.283);c.fill();c.restore()}
+const fs=st.fr.s||0,fl=st.fr.l||0,fg=st.fr.g||0,top=320-150*fl;
+c.save();body(c);c.clip();
+c.fillStyle='rgba(165,180,252,.12)';c.fillRect(110,80,180,260);
+if(fl>.015){g=c.createLinearGradient(0,top,0,330);g.addColorStop(0,'rgba(96,165,250,.7)');g.addColorStop(1,'rgba(37,99,235,.75)');c.fillStyle=g;c.fillRect(110,top,180,340-top);
+c.fillStyle='rgba(191,219,254,.9)';c.beginPath();c.ellipse(200,top,80,10+Math.sin(t*3)*1.5,0,0,6.283);c.fill()}
+const sz=40*Math.cbrt(fs);
+if(fs>.01){[[200,296-sz*.85,0],[178,300,0],[222,300,0],[155,320,0],[200,320,0],[245,320,0]].forEach(q=>cube(c,q[0],q[1],sz))}
+if(fg>.01){const n=Math.round(fg*70),ymax=fl>.015?top-6:314,k=Math.pow((st.T+273.15)/273.15,3);
+c.lineWidth=1.4;for(let i=0;i<n;i++){const d=dots[i];d.a+=(R()-.5)*DT*6;d.x+=Math.cos(d.a)*45*k*DT;d.y+=Math.sin(d.a)*45*k*DT;
+if(d.x<128||d.x>272){d.x=cl(d.x,128,272);d.a=Math.PI-d.a}if(d.y<110||d.y>ymax){d.y=cl(d.y,110,Math.max(112,ymax));d.a=-d.a}
+c.beginPath();c.arc(d.x,d.y,2.6,0,6.283);c.fillStyle='rgba(167,139,250,.28)';c.fill();c.strokeStyle='rgba(216,180,254,.9)';c.stroke()}}
+c.restore();
+c.fillStyle='rgba(255,255,255,.14)';c.fillRect(128,106,10,200);
+body(c);c.lineWidth=3;c.strokeStyle='rgba(165,180,252,.9)';c.stroke();
+c.beginPath();c.ellipse(200,100,80,14,0,0,6.283);c.strokeStyle='rgba(165,180,252,.75)';c.lineWidth=2;c.stroke();
+c.beginPath();c.roundRect(112,84,176,16,6);c.fillStyle='rgba(139,92,246,.55)';c.fill();c.strokeStyle='#6d28d9';c.lineWidth=2;c.stroke();
+if(fg>.01){c.fillStyle='#d8b4fe';c.font='600 12px Cairo,sans-serif';c.fillText('بخار الماء غير مرئي (النقاط للتوضيح)',200,128)}
+if(aa>.04){c.globalAlpha=Math.min(1,aa*1.5);const hot=act>0,col=hot?'#dc2626':'#2563eb';
+if(hot){arrow(c,22,110,230,col);arrow(c,378,290,230,col)}else{arrow(c,112,22,230,col);arrow(c,288,378,230,col)}
+c.beginPath();c.roundRect(105,30,190,34,17);c.fillStyle=col;c.fill();c.fillStyle='#fff';c.font='800 17px Cairo,sans-serif';c.fillText(hot?'امتصاص الطاقة':'انطلاق الطاقة',200,53);
+c.fillStyle='#cbd5e1';c.font='600 12px Cairo,sans-serif';c.fillText('الوسط المحيط',55,212);c.fillText('الوسط المحيط',345,212);
+c.font='30px sans-serif';c.fillText(hot?'🔥':'❄️',200,368);c.globalAlpha=1}}
+/* UI */
+function renderRec(){const r=rec;if(!r){['pb','pa','pe','pm','pd'].forEach(i=>$(i).textContent='—');$('pn').textContent='؟';$('pt').textContent='؟';$('pn').className=$('pt').className='hid';return}
+const d=D[r.b+r.a];$('pb').textContent='الماء في الحالة '+SN[r.b];$('pa').textContent='الماء في الحالة '+SN[r.a];
+$('pe').textContent=r.ab?'من الوسط المحيط إلى الماء ←':'من الماء إلى الوسط المحيط →';$('pm').textContent=d[0];$('pd').textContent=d[1];
+const n=$('pn'),ty=$('pt');if(shown){n.textContent=r.name;n.className='ab';n.style.color='#c4b5fd';ty.textContent=r.ab?'تغير ماص للطاقة':'تغير طارد للطاقة';ty.className=r.ab?'ab':'re'}else{n.textContent='؟ توقّعي أولًا';ty.textContent='؟';n.className=ty.className='hid';n.style.color=''}}
+function ui(st){
+if(st.i!==prevI){const pg=M.segs[prevI];if(pg.k=='p'){const up=st.i>prevI;rec=up?{b:pg.a,a:pg.b,name:pg.up,ab:true}:{b:pg.b,a:pg.a,name:pg.dn,ab:false};shown=false;renderRec()}prevI=st.i}
+$('mk').style.right=(E/10)+'%';const T=st.T,[a,b]=M.Tr;$('tt').textContent=Math.round(T)+' °م';$('tf').style.height=cl((T-a)/(b-a)*100,3,100)+'%';
+const ks=Object.keys(st.fr).filter(k=>st.fr[k]>.005).map(k=>SN[k]);const plat=st.g.k=='p';
+$('tv').textContent=plat?'الماء في حالتين معًا: '+ks.join(' + ')+' (تحول جارٍ)':'الماء في الحالة '+ks[0];
+const kk=Math.pow((T+273.15)/273.15,3);$('tm').textContent=plat?'الطاقة تغيّر ترتيب الجزيئات والمسافات بينها، ودرجة الحرارة ثابتة.':'حركة الجزيئات: '+(kk<.7?'بطيئة':kk<1.3?'متوسطة':kk<2.2?'سريعة':'سريعة جدًا');
+$('st').textContent=paused?'المحاكاة متوقفة مؤقتًا.':plat?'درجة الحرارة ثابتة أثناء تغيّر الحالة: الطاقة تُستخدم في تغيير ترتيب الجزيئات.':E<=0?'وصلتِ إلى أقل طاقة في هذه التجربة.':E>=1000?'وصلتِ إلى أعلى طاقة في هذه التجربة.':'اضغطي باستمرار على زر الطاقة لإضافتها أو إزالتها.'}
+let last=performance.now();
+function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;DT=paused?0:dt;
+let eh=hold;
+if(!paused){t+=dt;if(goal!==null){const df=goal-E,stp=115*dt;eh=Math.sign(df);if(Math.abs(df)<=stp){E=goal;goal=null;eh=0;mark(null)}else E+=eh*stp}else if(hold)E=cl(E+hold*115*dt,0,1000);phys(dt)}
+act+=((paused?0:eh)-act)*Math.min(1,dt*6);if(eh)lastDir=eh;
+const st=ev(E);ui(st);drawV(st);drawM();requestAnimationFrame(frame)}
+function reset(){E=M.e0;hold=0;goal=null;mark(null);$('fb').textContent='';paused=false;$('pz').textContent='⏸ إيقاف مؤقت';rec=null;shown=false;place();prevI=ev(E).i;renderRec()}
+function setMode(k){M=MODES[k];$('note').textContent=M.note;reset()}
+const P={melt:['n',120,401],vap:['n',450,901],sub:['s',100,651],freeze:['n',650,199],cond:['n',950,699],dep:['s',800,249]};
+function mark(id){document.querySelectorAll('.chg button').forEach(b=>b.classList.toggle('on',b.dataset.p===id))}
+function run(id){const[k,e,g]=P[id];setMode(k);E=e;place();prevI=ev(E).i;goal=g;mark(id)}
+const NM={melt:'الانصهار',vap:'التبخر',sub:'التسامي',freeze:'التجمد',cond:'التكاثف',dep:'الترسب'};
+document.querySelectorAll('.chg button').forEach(b=>b.onclick=()=>{const fb=$('fb'),st=ev(E);let cur=null;
+if(st.g.k=='p')cur=lastDir>=0?{name:st.g.up,ab:true}:{name:st.g.dn,ab:false};else if(rec)cur=rec;
+if(!cur){fb.style.color='#fbbf24';fb.textContent='حرّكي الطاقة أولًا حتى يحدث تغير في حالة الماء، ثم اختاري اسمه.';return}
+if(NM[b.dataset.p]===cur.name){fb.style.color='#4ade80';fb.textContent='أحسنتِ! هذا هو '+cur.name+': '+(cur.ab?'تغير ماص للطاقة':'تغير طارد للطاقة');if(rec&&rec.name===cur.name){shown=true;renderRec()}}
+else{fb.style.color='#f87171';fb.textContent='ليس صحيحًا بعد، لاحظي اتجاه انتقال الطاقة وحركة الجزيئات وحاولي مرة أخرى.'}});
+function bind(id,d){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;goal=null;mark(null);hold=d;E=cl(E+d*8,0,1000)});
+b.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!paused){E=cl(E+d*25,0,1000);act=d}}});b.addEventListener('contextmenu',e=>e.preventDefault())}
+bind('up',1);bind('dn',-1);
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>hold=0));
+$('pz').onclick=()=>{paused=!paused;hold=0;$('pz').textContent=paused?'▶ استئناف':'⏸ إيقاف مؤقت'};
+$('rs').onclick=reset;
+$('disc').onclick=()=>{if(!rec){$('pn').textContent='لم يكتمل تحول بعد: حرّكي الطاقة أولًا.';return}shown=true;renderRec()};
+const Q=[['ماذا يحدث لحركة الجزيئات عند زيادة درجة الحرارة؟','تزداد سرعة حركة الجزيئات ويزداد متوسط طاقتها الحركية.'],
+['ماذا يحدث للمسافات بين الجزيئات عند تحول الماء السائل إلى بخار؟','تزداد المسافات كثيرًا فتصبح الجزيئات متباعدة وتتحرك بحرية وبسرعة في جميع الاتجاهات.'],
+['لماذا يعد الانصهار تغيرًا ماصًا للطاقة؟','لأن الجزيئات تمتص طاقة من الوسط المحيط تستخدمها للتغلب على قوى التجاذب التي تثبّتها في مواضعها، فتنتقل من الحالة الصلبة إلى السائلة.'],
+['لماذا يعد التجمد تغيرًا طاردًا للطاقة؟','لأن الجزيئات تفقد طاقة إلى الوسط المحيط، فتقل حركتها وتقترب وتستقر في مواضع ثابتة مرتبة.'],
+['هل يتغير التركيب الكيميائي للماء أثناء تغير حالته الفيزيائية؟','لا؛ تبقى الجزيئات H₂O نفسها، ويتغير ترتيبها وحركتها والمسافات بينها فقط، فالتغير فيزيائي.']];
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><textarea placeholder="اكتبي إجابتك هنا"></textarea><button data-i="${i}">عرض الإجابة النموذجية</button><div class="ans">${q[1]}</div></div>`).join('');
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.nextElementSibling;const o=a.style.display=='block';a.style.display=o?'none':'block';b.textContent=o?'عرض الإجابة النموذجية':'إخفاء الإجابة'});
+addEventListener('resize',fit);fit();setMode('n');requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
